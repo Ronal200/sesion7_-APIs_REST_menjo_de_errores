@@ -14,6 +14,18 @@ abstract final class ApiConfig {
     defaultValue: '',
   );
 
+  /// Reto 1: tipo de cambio (ExchangeRate-API, acceso abierto sin clave).
+  static const String exchangeBaseUrl = String.fromEnvironment(
+    'EXCHANGE_BASE_URL',
+    defaultValue: 'https://open.er-api.com',
+  );
+
+  /// Reto 3: clave del servicio autenticado (GitHub). Nunca va en el código.
+  static const String githubToken = String.fromEnvironment(
+    'GITHUB_TOKEN',
+    defaultValue: '',
+  );
+
   static const double cuscoLatitude = -13.5318;
   static const double cuscoLongitude = -71.9675;
   static const String cuscoName = 'Cusco';

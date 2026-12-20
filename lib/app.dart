@@ -24,6 +24,10 @@ import 'package:wallet_unsaac/features/weather/data/repositories/open_meteo_weat
 import 'package:wallet_unsaac/features/weather/domain/repositories/weather_repository.dart';
 import 'package:wallet_unsaac/features/weather/presentation/blocs/weather/weather_bloc.dart';
 
+import 'package:wallet_unsaac/core/fetch/fetch_cubit.dart';
+import 'package:wallet_unsaac/features/exchange/data/repositories/er_api_exchange_rate_repository.dart';
+import 'package:wallet_unsaac/features/exchange/domain/entities/exchange_rate.dart';
+import 'package:wallet_unsaac/features/exchange/domain/repositories/exchange_rate_repository.dart';
 
 /// Raíz de la aplicación.
 ///
@@ -42,6 +46,7 @@ class WalletApp extends StatelessWidget {
     
     this.authRepository,
     this.weatherRepository,
+    this.exchangeRepository,
   });
 
   final FirebaseStatus firebaseStatus;
@@ -55,6 +60,7 @@ class WalletApp extends StatelessWidget {
   final WalletRepository? walletRepository;
   final AuthRepository? authRepository;
   final WeatherRepository? weatherRepository;
+  final ExchangeRateRepository? exchangeRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +100,12 @@ class WalletApp extends StatelessWidget {
           BlocProvider<WeatherBloc>(
             create: (_) => WeatherBloc(
               repository: weatherRepository ?? OpenMeteoWeatherRepository(),
+            ),
+          ),
+          BlocProvider<FetchCubit<ExchangeRate>>(
+            create: (_) => FetchCubit<ExchangeRate>(
+              loader: (exchangeRepository ?? ErApiExchangeRateRepository())
+                  .fetchUsdToPen,
             ),
           ),
 

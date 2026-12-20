@@ -1,4 +1,3 @@
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -23,6 +22,9 @@ import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movem
 import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
 import 'package:wallet_unsaac/features/weather/presentation/blocs/weather/weather_bloc.dart';
 import '../../../../helpers/fake_weather_repository.dart';
+
+import 'package:wallet_unsaac/core/fetch/fetch_cubit.dart';
+import 'package:wallet_unsaac/features/exchange/domain/entities/exchange_rate.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -154,6 +156,11 @@ void main() {
             ),
             BlocProvider<WeatherBloc>(
               create: (_) => WeatherBloc(repository: FakeWeatherRepository()),
+            ),
+            BlocProvider<FetchCubit<ExchangeRate>>(
+              create: (_) => FetchCubit<ExchangeRate>(
+                loader: () async => throw UnimplementedError(),
+              ),
             ),
           ],
           child: MaterialApp(

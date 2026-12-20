@@ -113,10 +113,16 @@ class OpenMeteoWeatherRepository implements WeatherRepository {
   }
 
   WeatherException _statusError(int status) {
-    if (status == 401 || status == 403) {
+    if (status == 401) {
       return const WeatherException(
         WeatherFailureReason.unauthorized,
         WeatherMessages.unauthorized,
+      );
+    }
+    if (status == 403) {
+      return const WeatherException(
+        WeatherFailureReason.forbidden,
+        WeatherMessages.forbidden,
       );
     }
     if (status == 404) {
