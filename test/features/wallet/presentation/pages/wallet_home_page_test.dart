@@ -25,6 +25,7 @@ import '../../../../helpers/fake_weather_repository.dart';
 
 import 'package:wallet_unsaac/core/fetch/fetch_cubit.dart';
 import 'package:wallet_unsaac/features/exchange/domain/entities/exchange_rate.dart';
+import 'package:wallet_unsaac/features/account/domain/entities/service_account.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -159,6 +160,11 @@ void main() {
             ),
             BlocProvider<FetchCubit<ExchangeRate>>(
               create: (_) => FetchCubit<ExchangeRate>(
+                loader: () async => throw UnimplementedError(),
+              ),
+            ),
+            BlocProvider<FetchCubit<ServiceAccount>>(
+              create: (_) => FetchCubit<ServiceAccount>(
                 loader: () async => throw UnimplementedError(),
               ),
             ),

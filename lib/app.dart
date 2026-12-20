@@ -30,7 +30,9 @@ import 'package:wallet_unsaac/features/exchange/domain/entities/exchange_rate.da
 import 'package:wallet_unsaac/features/exchange/domain/repositories/exchange_rate_repository.dart';
 
 import 'package:wallet_unsaac/features/weather/data/repositories/cached_weather_repository.dart';
-
+import 'package:wallet_unsaac/features/account/data/repositories/github_account_repository.dart';
+import 'package:wallet_unsaac/features/account/domain/entities/service_account.dart';
+import 'package:wallet_unsaac/features/account/domain/repositories/account_repository.dart';
 /// Raíz de la aplicación.
 ///
 /// Inyecta los repositorios, crea los blocs y monta `MaterialApp.router`.
@@ -49,6 +51,7 @@ class WalletApp extends StatelessWidget {
     this.authRepository,
     this.weatherRepository,
     this.exchangeRepository,
+    this.accountRepository
   });
 
   final FirebaseStatus firebaseStatus;
@@ -63,6 +66,7 @@ class WalletApp extends StatelessWidget {
   final AuthRepository? authRepository;
   final WeatherRepository? weatherRepository;
   final ExchangeRateRepository? exchangeRepository;
+  final AccountRepository? accountRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +114,12 @@ class WalletApp extends StatelessWidget {
             create: (_) => FetchCubit<ExchangeRate>(
               loader: (exchangeRepository ?? ErApiExchangeRateRepository())
                   .fetchUsdToPen,
+            ),
+          ),
+          BlocProvider<FetchCubit<ServiceAccount>>(
+            create: (_) => FetchCubit<ServiceAccount>(
+              loader: (accountRepository ?? GithubAccountRepository())
+                  .fetchAccount,
             ),
           ),
 
