@@ -20,6 +20,11 @@ import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movem
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_event.dart';
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_state.dart';
 
+import 'package:wallet_unsaac/features/weather/data/repositories/open_meteo_weather_repository.dart';
+import 'package:wallet_unsaac/features/weather/domain/repositories/weather_repository.dart';
+import 'package:wallet_unsaac/features/weather/presentation/blocs/weather/weather_bloc.dart';
+
+
 /// Raíz de la aplicación.
 ///
 /// Inyecta los repositorios, crea los blocs y monta `MaterialApp.router`.
@@ -33,7 +38,10 @@ class WalletApp extends StatelessWidget {
     this.themePreferences,
     this.repository,
     this.walletRepository,
+    
+    
     this.authRepository,
+    this.weatherRepository,
   });
 
   final FirebaseStatus firebaseStatus;
@@ -46,6 +54,7 @@ class WalletApp extends StatelessWidget {
   /// Nombre usado por las pruebas de navegación de la Sesión 4.
   final WalletRepository? walletRepository;
   final AuthRepository? authRepository;
+  final WeatherRepository? weatherRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -81,6 +90,13 @@ class WalletApp extends StatelessWidget {
                 MovementsBloc(repository: context.read<WalletRepository>())
                   ..add(const MovementsStarted()),
           ),
+
+          BlocProvider<WeatherBloc>(
+            create: (_) => WeatherBloc(
+              repository: weatherRepository ?? OpenMeteoWeatherRepository(),
+            ),
+          ),
+
           BlocProvider<ThemeCubit>(
             create: (_) => ThemeCubit(
               initialMode: initialThemeMode,

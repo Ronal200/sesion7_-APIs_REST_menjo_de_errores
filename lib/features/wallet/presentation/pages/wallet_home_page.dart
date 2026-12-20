@@ -28,6 +28,8 @@ import 'package:wallet_unsaac/features/wallet/presentation/widgets/movement_tile
 
 import 'package:go_router/go_router.dart';
 
+import 'package:wallet_unsaac/features/weather/presentation/widgets/weather_card.dart';
+
 /// Colores disponibles para personalizar la aplicación.
 class _SeedColorOption {
   const _SeedColorOption({required this.name, required this.color});
@@ -724,7 +726,9 @@ class _MovementsView extends StatelessWidget {
           onEdit: onEdit,
           onDelete: onDelete,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 16),
+        const WeatherCard(),
+        const SizedBox(height: 16),
         FirebaseStatusCard(status: firebaseStatus),
         const SizedBox(height: 16),
         Center(

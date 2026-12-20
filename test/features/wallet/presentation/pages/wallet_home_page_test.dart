@@ -21,6 +21,8 @@ import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movem
 import 'package:wallet_unsaac/features/wallet/presentation/blocs/movements/movements_state.dart';
 
 import 'package:wallet_unsaac/features/wallet/presentation/pages/wallet_home_page.dart';
+import 'package:wallet_unsaac/features/weather/presentation/blocs/weather/weather_bloc.dart';
+import '../../../../helpers/fake_weather_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -149,6 +151,9 @@ void main() {
             ),
             BlocProvider<ThemeCubit>.value(
               value: themeCubit,
+            ),
+            BlocProvider<WeatherBloc>(
+              create: (_) => WeatherBloc(repository: FakeWeatherRepository()),
             ),
           ],
           child: MaterialApp(
