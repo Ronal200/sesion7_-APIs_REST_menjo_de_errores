@@ -9,6 +9,7 @@ class Weather extends Equatable {
     required this.weatherCode,
     required this.condition,
     required this.observedAt,
+    this.isStale = false,
   });
 
   final String city;
@@ -18,6 +19,20 @@ class Weather extends Equatable {
   final String condition;
   final DateTime observedAt;
 
+  /// `true` cuando es el último dato guardado y no uno recién consultado.
+  final bool isStale;
+
+  /// Copia de este clima marcada como «desactualizada».
+  Weather asStale() => Weather(
+    city: city,
+    temperatureC: temperatureC,
+    windSpeedKmh: windSpeedKmh,
+    weatherCode: weatherCode,
+    condition: condition,
+    observedAt: observedAt,
+    isStale: true,
+  );
+
   @override
   List<Object?> get props => [
     city,
@@ -26,5 +41,6 @@ class Weather extends Equatable {
     weatherCode,
     condition,
     observedAt,
+    isStale,
   ];
 }

@@ -121,32 +121,66 @@ class _ReadyWeather extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
+    final scheme = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${weather.temperatureC.toStringAsFixed(1)} °C',
-                style: theme.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${weather.temperatureC.toStringAsFixed(1)} °C',
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${weather.condition} · viento '
+                    '${weather.windSpeedKmh.toStringAsFixed(1)} km/h',
+                  ),
+                ],
               ),
-              const SizedBox(height: 2),
-              Text(
-                '${weather.condition} · viento '
-                '${weather.windSpeedKmh.toStringAsFixed(1)} km/h',
+            ),
+            IconButton(
+              key: const Key('weather_refresh'),
+              tooltip: 'Actualizar clima',
+              onPressed: onRefresh,
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+          ],
+        ),
+        if (weather.isStale) ...[
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Icon(
+                Icons.history_toggle_off_rounded,
+                color: scheme.error,
+                size: 18,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Desactualizado: sin conexión, se muestra el último dato '
+                  'guardado.',
+                  key: const Key('weather_stale_label'),
+                  style: theme.textTheme.bodySmall,
+                ),
               ),
             ],
           ),
-        ),
-        IconButton(
-          key: const Key('weather_refresh'),
-          tooltip: 'Actualizar clima',
-          onPressed: onRefresh,
-          icon: const Icon(Icons.refresh_rounded),
-        ),
+          const SizedBox(height: 8),
+          FilledButton.tonalIcon(
+            key: const Key('weather_stale_retry'),
+            onPressed: onRefresh,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('Reintentar'),
+          ),
+        ],
       ],
     );
   }

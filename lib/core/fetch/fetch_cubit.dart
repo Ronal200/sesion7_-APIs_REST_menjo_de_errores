@@ -4,17 +4,16 @@ import 'package:wallet_unsaac/features/weather/domain/failures/weather_failure.d
 
 /// Cubit genérico: ejecuta una consulta externa y emite carga, éxito o error.
 class FetchCubit<T> extends Cubit<FetchState<T>> {
-  FetchCubit({required Future<T> Function() loader})
-    : _loader = loader,
-      super(FetchInitial<T>());
+  FetchCubit({required this.loader})
+    : super(FetchInitial<T>());
 
-  final Future<T> Function() _loader;
+  final Future<T> Function() loader;
 
   Future<void> load() async {
     if (state is FetchLoading<T>) return;
     emit(FetchLoading<T>());
     try {
-      final data = await _loader();
+      final data = await loader();
       if (isClosed) return;
       emit(FetchSuccess<T>(data));
     } on WeatherException catch (error) {

@@ -29,6 +29,8 @@ import 'package:wallet_unsaac/features/exchange/data/repositories/er_api_exchang
 import 'package:wallet_unsaac/features/exchange/domain/entities/exchange_rate.dart';
 import 'package:wallet_unsaac/features/exchange/domain/repositories/exchange_rate_repository.dart';
 
+import 'package:wallet_unsaac/features/weather/data/repositories/cached_weather_repository.dart';
+
 /// Raíz de la aplicación.
 ///
 /// Inyecta los repositorios, crea los blocs y monta `MaterialApp.router`.
@@ -99,7 +101,9 @@ class WalletApp extends StatelessWidget {
 
           BlocProvider<WeatherBloc>(
             create: (_) => WeatherBloc(
-              repository: weatherRepository ?? OpenMeteoWeatherRepository(),
+                repository:
+                  weatherRepository ??
+                  CachedWeatherRepository(source: OpenMeteoWeatherRepository()),
             ),
           ),
           BlocProvider<FetchCubit<ExchangeRate>>(
